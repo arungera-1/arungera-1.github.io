@@ -1,0 +1,23 @@
+# Documentation files
+CREDENTIALS_TEMPLATE.md
+EMAIL_AND_WHATSAPP_SETUP.md
+EMAIL_SETUP_GUIDE.md
+FLOW_DIAGRAM.md
+QUICK_SETUP.md
+DEPLOYMENT_GUIDE.md
+
+# System files
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE files
+.vscode/
+.idea/
+
+# Node modules (if any)
+node_modules/
+package-lock.json
+
+# Optional: If you want to exclude Resume folder, uncomment below
+# Resume/
