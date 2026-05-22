@@ -15,6 +15,20 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 });
 
 // ==========================================
+// Parallax Effect for Hero Section
+// ==========================================
+window.addEventListener('scroll', () => {
+    const hero = document.querySelector('.hero');
+    if (hero) {
+        const scrollPosition = window.scrollY;
+        const heroBackground = document.querySelector('.hero-background');
+        if (heroBackground) {
+            heroBackground.style.transform = `translateY(${scrollPosition * 0.5}px)`;
+        }
+    }
+});
+
+// ==========================================
 // FormSubmit Contact Form Handler
 // ==========================================
 document.addEventListener('DOMContentLoaded', function() {
@@ -35,12 +49,23 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!name || !email || !message) {
                 formStatus.style.color = '#ef4444';
                 formStatus.textContent = '❌ Please fill in all required fields';
+                formStatus.style.animation = 'slideUp 0.3s ease';
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                formStatus.style.color = '#ef4444';
+                formStatus.textContent = '❌ Please enter a valid email address';
+                formStatus.style.animation = 'slideUp 0.3s ease';
                 return;
             }
             
             // Show loading state
             submitBtn.disabled = true;
-            submitBtn.textContent = 'Sending...';
+            submitBtn.style.opacity = '0.7';
+            submitBtn.textContent = '✉️ Sending...';
             formStatus.textContent = '';
             
             // Prepare form data for submission
@@ -68,29 +93,43 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 // Reset form
                 this.reset();
-                document.querySelector('[name="name"]').focus();
                 
-                // Reset button after 3 seconds
+                // Reset button after 4 seconds
                 setTimeout(() => {
                     submitBtn.disabled = false;
+                    submitBtn.style.opacity = '1';
                     submitBtn.textContent = 'Send Message';
                     formStatus.textContent = '';
-                }, 3000);
+                }, 4000);
             })
             .catch(error => {
                 // Error
                 console.error('❌ Form submission error:', error);
                 formStatus.style.color = '#ef4444';
                 formStatus.textContent = '❌ Failed to send message. Please try again or use WhatsApp.';
+                formStatus.style.animation = 'slideUp 0.3s ease';
                 
                 // Reset button
                 submitBtn.disabled = false;
+                submitBtn.style.opacity = '1';
                 submitBtn.textContent = 'Send Message';
                 
                 // Clear status after 5 seconds
                 setTimeout(() => {
                     formStatus.textContent = '';
                 }, 5000);
+            });
+        });
+        
+        // Add focus animations to form inputs
+        const inputs = contactForm.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function () {
+                this.style.transform = 'scale(1.01)';
+            });
+            
+            input.addEventListener('blur', function () {
+                this.style.transform = 'scale(1)';
             });
         });
     }
@@ -123,24 +162,27 @@ window.addEventListener('scroll', () => {
 });
 
 // ==========================================
-// Scroll Animation for Elements
+// Scroll Animation for Elements with Stagger Effect
 // ==========================================
 const observerOptions = {
     threshold: 0.1,
-    rootMargin: '0px 0px -100px 0px'
+    rootMargin: '0px 0px -50px 0px'
 };
 
 const observer = new IntersectionObserver(function (entries) {
-    entries.forEach(entry => {
+    entries.forEach((entry, index) => {
         if (entry.isIntersecting) {
-            entry.target.style.animation = 'slideUp 0.6s ease forwards';
+            setTimeout(() => {
+                entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                entry.target.style.opacity = '1';
+            }, index * 100);
             observer.unobserve(entry.target);
         }
     });
 }, observerOptions);
 
-// Observe all cards
-document.querySelectorAll('.experience-card, .project-card, .skill-category').forEach(element => {
+// Observe all cards and elements
+document.querySelectorAll('.experience-card, .project-card, .skill-category, .contact-item, .stat').forEach(element => {
     element.style.opacity = '0';
     observer.observe(element);
 });
@@ -148,6 +190,47 @@ document.querySelectorAll('.experience-card, .project-card, .skill-category').fo
 // ==========================================
 // Mobile Menu (for future expansion)
 // ==========================================
+
+// ==========================================
+// Interactive Hover Effects
+// ==========================================
+document.addEventListener('DOMContentLoaded', function() {
+    // Skill tags interactive effects
+    const skillTags = document.querySelectorAll('.skill-tag');
+    skillTags.forEach(tag => {
+        tag.addEventListener('mouseenter', function () {
+            this.style.position = 'relative';
+        });
+        
+        tag.addEventListener('click', function(e) {
+            // Add ripple effect
+            const ripple = document.createElement('span');
+            ripple.style.position = 'absolute';
+            ripple.style.width = '20px';
+            ripple.style.height = '20px';
+            ripple.style.background = 'rgba(255, 255, 255, 0.5)';
+            ripple.style.borderRadius = '50%';
+            ripple.style.pointerEvents = 'none';
+            ripple.style.animation = 'ripple 0.6s ease-out';
+            
+            const rect = this.getBoundingClientRect();
+            ripple.style.left = (e.clientX - rect.left - 10) + 'px';
+            ripple.style.top = (e.clientY - rect.top - 10) + 'px';
+            
+            this.appendChild(ripple);
+            
+            setTimeout(() => ripple.remove(), 600);
+        });
+    });
+    
+    // Project cards enhanced interaction
+    const projectCards = document.querySelectorAll('.project-card');
+    projectCards.forEach(card => {
+        card.addEventListener('mouseenter', function () {
+            this.style.position = 'relative';
+        });
+    });
+});
 // Add active class styles for nav links
 const style = document.createElement('style');
 style.textContent = `
