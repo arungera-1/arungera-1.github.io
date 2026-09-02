@@ -14,13 +14,13 @@
     --success-color: #10b981;
     --warning-color: #f59e0b;
     --dark-color: #0f1419;
-    --dark-bg: #1a1f2e;
-    --dark-card: #242d3d;
+    --dark-bg: #0f1219;
+    --dark-card: #1a2332;
     --light-color: #f9fafb;
-    --text-color: #e0e0e0;
-    --text-secondary: #b0b0b0;
+    --text-color: #f0f1f5;
+    --text-secondary: #b8bcc8;
     --border-color: #3a4556;
-    --transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    --transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     --transition-smooth: all 0.3s ease;
 }
 
@@ -150,18 +150,72 @@ body {
    Hero Section
    ========================================== */
 .hero {
-    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 25%, #4c1d95 50%, #5b21b6 75%, #6b21a8 100%);
+    background: linear-gradient(135deg, #0f1219 0%, #1a1f2e 25%, #2d1b4e 50%, #3d2c5c 75%, #4a2968 100%);
     background-size: 400% 400%;
     color: white;
-    padding: 150px 20px;
+    padding: 160px 20px;
     text-align: center;
-    min-height: 600px;
+    min-height: 650px;
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
     overflow: hidden;
-    animation: gradientShift 15s ease infinite;
+    animation: gradientShift 20s ease infinite;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.hero-background {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.floating-shape {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+    animation: float 20s infinite ease-in-out;
+}
+
+.shape-1 {
+    width: 300px;
+    height: 300px;
+    top: -100px;
+    left: -100px;
+    animation-delay: 0s;
+}
+
+.shape-2 {
+    width: 200px;
+    height: 200px;
+    bottom: -50px;
+    right: -50px;
+    animation-delay: 5s;
+}
+
+.shape-3 {
+    width: 150px;
+    height: 150px;
+    top: 50%;
+    left: 10%;
+    animation-delay: 10s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+    25% { transform: translate(30px, -30px) rotate(90deg); }
+    50% { transform: translate(0px, -60px) rotate(180deg); }
+    75% { transform: translate(-30px, -30px) rotate(270deg); }
 }
 
 @keyframes gradientShift {
@@ -171,40 +225,61 @@ body {
 }
 
 .hero-content {
-    max-width: 800px;
+    max-width: 850px;
+    position: relative;
+    z-index: 1;
 }
 
 .hero-title {
-    font-size: 3.5rem;
+    font-size: 4rem;
     margin-bottom: 1rem;
-    font-weight: bold;
-    animation: slideUp 0.8s ease;
-    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+    font-weight: 900;
+    animation: slideUp 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+    text-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    letter-spacing: -1px;
+}
+
+.gradient-text {
+    background: linear-gradient(120deg, #60a5fa 0%, #34d399 50%, #fbbf24 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientFlow 8s ease infinite;
+}
+
+@keyframes gradientFlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
 }
 
 .hero-subtitle {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
-    opacity: 0.95;
-    animation: slideUp 0.8s ease 0.2s both;
-    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.15);
-    letter-spacing: 0.5px;
+    font-size: 1.6rem;
+    margin-bottom: 1.2rem;
+    opacity: 0.98;
+    animation: slideUp 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.8px;
+    font-weight: 600;
 }
 
 .hero-description {
-    font-size: 1.1rem;
-    margin-bottom: 2rem;
-    opacity: 0.9;
-    animation: slideUp 0.8s ease 0.4s both;
-    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.15);
+    font-size: 1.15rem;
+    margin-bottom: 2.5rem;
+    opacity: 0.92;
+    animation: slideUp 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    line-height: 1.8;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .hero-buttons {
     display: flex;
-    gap: 1rem;
+    gap: 1.2rem;
     justify-content: center;
     flex-wrap: wrap;
-    animation: slideUp 0.8s ease 0.6s both;
+    animation: slideUp 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s both;
 }
 
 @keyframes slideUp {
@@ -229,10 +304,10 @@ body {
    Buttons
    ========================================== */
 .btn {
-    padding: 14px 35px;
+    padding: 14px 40px;
     border-radius: 50px;
     text-decoration: none;
-    font-weight: 600;
+    font-weight: 700;
     transition: var(--transition);
     border: 2px solid transparent;
     cursor: pointer;
@@ -240,7 +315,8 @@ body {
     position: relative;
     overflow: hidden;
     font-size: 1rem;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    letter-spacing: 0.5px;
 }
 
 .btn::before {
@@ -250,58 +326,83 @@ body {
     left: -100%;
     width: 100%;
     height: 100%;
-    background: rgba(255, 255, 255, 0.3);
-    transition: left 0.5s ease;
-    z-index: -1;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 1;
 }
 
 .btn:hover::before {
     left: 100%;
 }
 
+.btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.2), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 50px;
+}
+
+.btn:hover::after {
+    opacity: 1;
+}
+
 .btn-primary {
-    background: white;
+    background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
     color: var(--primary-color);
-    font-weight: 700;
+    font-weight: 800;
 }
 
 .btn-primary:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
-    background: #f0f0f0;
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 45px rgba(99, 102, 241, 0.4);
+    background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+}
+
+.btn-primary:active {
+    transform: translateY(-2px) scale(1.02);
 }
 
 .btn-secondary {
-    background: transparent;
+    background: rgba(255, 255, 255, 0.12);
     color: white;
-    border-color: white;
+    border-color: rgba(255, 255, 255, 0.4);
     border-width: 2px;
+    backdrop-filter: blur(10px);
 }
 
 .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.25);
     color: white;
-    transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(255, 255, 255, 0.3);
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 45px rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.btn-secondary:active {
+    transform: translateY(-2px) scale(1.02);
 }
 
 /* ==========================================
    Section Styles
    ========================================== */
 .section-title {
-    font-size: 2.5rem;
+    font-size: 2.8rem;
     text-align: center;
-    margin-bottom: 3rem;
+    margin-bottom: 3.5rem;
     color: var(--text-color);
     position: relative;
-    font-weight: 700;
+    font-weight: 900;
     animation: fadeInDown 0.8s ease;
+    letter-spacing: -0.8px;
 }
 
 @keyframes fadeInDown {
     from {
         opacity: 0;
-        transform: translateY(-20px);
+        transform: translateY(-30px);
     }
     to {
         opacity: 1;
@@ -312,12 +413,24 @@ body {
 .section-title::after {
     content: '';
     display: block;
-    width: 80px;
-    height: 5px;
+    width: 100px;
+    height: 6px;
     background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
-    margin: 1.2rem auto 0;
+    margin: 1.5rem auto 0;
     border-radius: 3px;
-    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+    animation: scaleIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scaleX(0);
+        opacity: 0;
+    }
+    to {
+        transform: scaleX(1);
+        opacity: 1;
+    }
 }
 
 section {
@@ -350,6 +463,28 @@ section {
 
 .about-text p:hover {
     color: var(--text-color);
+}
+
+.about-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-picture {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(99, 102, 241, 0.4);
+    transition: var(--transition);
+    border: 2px solid rgba(99, 102, 241, 0.3);
+    object-fit: cover;
+}
+
+.profile-picture:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 60px rgba(99, 102, 241, 0.6);
 }
 
 .about-stats {
@@ -440,19 +575,21 @@ section {
 
 .experience-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2.5rem;
+    position: relative;
 }
 
 .experience-card {
-    background: var(--dark-card);
-    padding: 2rem;
-    border-radius: 15px;
-    border: 2px solid rgba(99, 102, 241, 0.2);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(135deg, rgba(36, 45, 61, 0.8) 0%, rgba(26, 31, 46, 0.8) 100%);
+    padding: 2.5rem;
+    border-radius: 20px;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
     transition: var(--transition);
     position: relative;
     overflow: hidden;
+    backdrop-filter: blur(10px);
 }
 
 .experience-card::before {
@@ -461,26 +598,70 @@ section {
     top: 0;
     left: -100%;
     width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.1), transparent);
-    transition: left 0.5s ease;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+    transition: left 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.experience-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(99, 102, 241, 0.1), transparent 50%);
+    pointer-events: none;
 }
 
 .experience-card:hover {
-    transform: translateY(-8px) translateX(-2px);
-    box-shadow: 0 15px 35px rgba(99, 102, 241, 0.25);
-    border-color: rgba(99, 102, 241, 0.4);
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 25px 60px rgba(99, 102, 241, 0.3);
+    border-color: rgba(99, 102, 241, 0.6);
 }
 
 .experience-card:hover::before {
     left: 100%;
 }
 
+.experience-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.experience-icon {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: white;
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+    transition: var(--transition);
+}
+
+.experience-card:hover .experience-icon {
+    transform: rotate(5deg) scale(1.1);
+    box-shadow: 0 12px 30px rgba(99, 102, 241, 0.5);
+}
+
+.experience-header > div {
+    flex: 1;
+}
+
 .experience-card h3 {
     color: var(--text-color);
-    margin-bottom: 0.5rem;
-    font-size: 1.3rem;
-    font-weight: 700;
+    margin-bottom: 0.4rem;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    position: relative;
+    z-index: 1;
 }
 
 .company {
@@ -489,101 +670,120 @@ section {
     -webkit-text-fill-color: transparent;
     background-clip: text;
     font-weight: 700;
-    margin-bottom: 1rem;
+    font-size: 1rem;
     display: block;
+    margin-top: 0.2rem;
+}
+
+.duration {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--primary-color);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
 }
 
 .experience-card ul {
     list-style: none;
+    position: relative;
+    z-index: 1;
 }
 
 .experience-card li {
-    padding: 0.7rem 0;
+    padding: 1rem 0;
     color: var(--text-secondary);
     position: relative;
-    padding-left: 1.8rem;
-    line-height: 1.6;
+    padding-left: 2.2rem;
+    line-height: 1.7;
     transition: var(--transition-smooth);
+    border-left: 2px solid rgba(99, 102, 241, 0.2);
+    padding-left: 1.5rem;
+    margin-left: 0.7rem;
 }
 
 .experience-card li:hover {
     color: var(--primary-color);
-    padding-left: 2rem;
+    border-left-color: rgba(99, 102, 241, 0.6);
+    padding-left: 1.8rem;
 }
 
 .experience-card li::before {
-    content: '→';
+    content: '✓';
     position: absolute;
-    left: 0;
-    color: var(--primary-color);
+    left: -0.9rem;
+    color: var(--success-color);
     font-weight: bold;
-    font-size: 1.2rem;
+    font-size: 1rem;
+    opacity: 0.7;
+    transition: var(--transition-smooth);
+}
+
+.experience-card li:hover::before {
+    opacity: 1;
+    left: -0.7rem;
 }
 
 /* ==========================================
    Skills Section
    ========================================== */
 .skills {
-    background: linear-gradient(135deg, var(--dark-card) 0%, var(--dark-bg) 100%);
+    background: linear-gradient(135deg, var(--dark-bg) 0%, var(--dark-card) 50%, var(--dark-bg) 100%);
+    position: relative;
+    padding: 5rem 0;
 }
 
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 3rem;
-}
-
-.skill-category {
-    background: var(--dark-card);
-    padding: 2rem;
-    border-radius: 15px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-    transition: var(--transition);
-    border: 1px solid rgba(99, 102, 241, 0.2);
-}
-
-.skill-category:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 35px rgba(99, 102, 241, 0.25);
-    border-color: rgba(99, 102, 241, 0.4);
-}
-
-.skill-category h3 {
-    font-size: 1.3rem;
-    color: var(--text-color);
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    font-weight: 700;
-}
-
-.skill-category h3::before {
+.skills::before {
     content: '';
-    width: 5px;
-    height: 25px;
-    background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
-    border-radius: 3px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.3), transparent);
 }
 
-.skill-tags {
+.all-skills {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.8rem;
+    gap: 1rem;
+    justify-content: center;
+    animation: fadeInUp 0.8s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .skill-tag {
     background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
     color: white;
-    padding: 0.8rem 1.4rem;
-    border-radius: 25px;
+    padding: 0.85rem 1.8rem;
+    border-radius: 30px;
     font-size: 0.95rem;
-    font-weight: 600;
+    font-weight: 700;
     transition: var(--transition);
-    display: inline-block;
-    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.25);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.35);
     position: relative;
     overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    letter-spacing: 0.3px;
 }
 
 .skill-tag::before {
@@ -593,17 +793,28 @@ section {
     left: -100%;
     width: 100%;
     height: 100%;
-    background: rgba(255, 255, 255, 0.2);
-    transition: left 0.5s ease;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transition: left 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .skill-tag:hover {
-    transform: translateY(-4px) scale(1.1);
-    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+    transform: translateY(-8px) scale(1.15);
+    box-shadow: 0 15px 40px rgba(99, 102, 241, 0.5);
 }
 
 .skill-tag:hover::before {
     left: 100%;
+}
+
+@media (max-width: 768px) {
+    .all-skills {
+        gap: 0.8rem;
+    }
+    
+    .skill-tag {
+        padding: 0.7rem 1.4rem;
+        font-size: 0.9rem;
+    }
 }
 
 /* ==========================================
@@ -1042,6 +1253,10 @@ section {
     background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
 }
 
+.stat-icon.badge-blue {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
 /* Experience Card Enhancements */
 .experience-header {
     display: flex;
@@ -1185,13 +1400,42 @@ section {
         font-size: 2rem;
     }
 
-    .experience-card,
-    .projects-grid {
+    .experience-grid {
         grid-template-columns: 1fr;
     }
 
-    section {
-        padding: 60px 20px;
+    .skills-container {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .skills-showcase {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.2rem;
+    }
+
+    .skill-item {
+        padding: 1.4rem;
+        gap: 1rem;
+    }
+
+    .skill-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.2rem;
+        min-width: 45px;
+    }
+
+    .skill-info h4 {
+        font-size: 0.95rem;
+    }
+
+    .skill-info p {
+        font-size: 0.85rem;
+    }
+
+    .experience-card {
+        padding: 2rem;
     }
 
     .experience-header {
@@ -1199,19 +1443,23 @@ section {
     }
 
     .experience-icon {
-        width: 45px;
-        height: 45px;
-        font-size: 1.3rem;
+        width: 50px;
+        height: 50px;
+        font-size: 1.4rem;
     }
 
     .skill-tag {
         padding: 0.6rem 1rem;
-        font-size: 0.9rem;
+        font-size: 0.85rem;
     }
 
     .project-tags span {
         padding: 0.4rem 0.8rem;
         font-size: 0.85rem;
+    }
+
+    section {
+        padding: 60px 20px;
     }
 }
 
